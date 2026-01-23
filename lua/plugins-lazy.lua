@@ -204,6 +204,7 @@ lazy.setup({
   -- mkdnflow.nvim
   {
     "jakewvincent/mkdnflow.nvim",
+    tag = "v1.2.4", -- Use stable version to fix 'BufEnter' error
     -- rocks = "luautf8", -- Ensures optional luautf8 dependency is installed
     config = function()
       require("mkdnflow").setup({

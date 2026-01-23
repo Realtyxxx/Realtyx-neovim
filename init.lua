@@ -1,4 +1,5 @@
 -- require("impatient")
+if not vim.uv then vim.uv = vim.loop end
 require("utils.global")
 
 -- NEOVIDE
