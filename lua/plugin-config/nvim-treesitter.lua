@@ -1,5 +1,8 @@
 local status, treesitter = pcall(require, "nvim-treesitter.configs")
 if not status then
+  status, treesitter = pcall(require, "nvim-treesitter.config")
+end
+if not status then
   vim.notify("没有找到 nvim-treesitter")
   return
 end

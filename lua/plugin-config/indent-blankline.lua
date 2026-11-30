@@ -1,13 +1,38 @@
-local status, indent_blankline = pcall(require, "indent_blankline")
-if not status then
+local exclude_filetypes = {
+  "null-ls-info",
+  "dashboard",
+  "packer",
+  "terminal",
+  "help",
+  "log",
+  "markdown",
+  "TelescopePrompt",
+  "lsp-installer",
+  "lspinfo",
+  "toggleterm",
+  "text",
+}
+
+-- indent-blankline v3
+local ok_ibl, ibl = pcall(require, "ibl")
+if ok_ibl then
+  ibl.setup({
+    indent = { char = "▏" },
+    scope = { enabled = true, show_start = true },
+    exclude = { filetypes = exclude_filetypes },
+  })
+  return
+end
+
+-- indent-blankline v2
+local ok_old, indent_blankline = pcall(require, "indent_blankline")
+if not ok_old then
   vim.notify("没有找到 indent_blankline")
   return
 end
 
 indent_blankline.setup({
-  -- 空行占位
   space_char_blankline = " ",
-  -- 用 treesitter 判断上下文
   show_current_context = true,
   show_current_context_start = true,
   context_patterns = {
@@ -23,25 +48,6 @@ indent_blankline.setup({
     "block",
     "arguments",
   },
-  -- echo &filetype
-  filetype_exclude = {
-    "null-ls-info",
-    "dashboard",
-    "packer",
-    "terminal",
-    "help",
-    "log",
-    "markdown",
-    "TelescopePrompt",
-    "lsp-installer",
-    "lspinfo",
-    "toggleterm",
-    "text",
-  },
-  -- 竖线样式
-  -- char = '¦'
-  -- char = '┆'
-  -- char = '│'
-  -- char = "⎸",
+  filetype_exclude = exclude_filetypes,
   char = "▏",
 })

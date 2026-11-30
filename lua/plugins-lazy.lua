@@ -271,6 +271,11 @@ lazy.setup({
   -- Rust 增强
   -- "simrat39/rust-tools.nvim",
   --------------------- colorschemes --------------------
+  {
+    "barrientosvctor/abyss.nvim",
+    priority = 1000,
+  },
+
   -- tokyonight
   {
     "folke/tokyonight.nvim",
